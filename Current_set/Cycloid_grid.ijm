@@ -118,8 +118,8 @@ The Cycloid Grid macro is based on the following publications:
 - Howard, V. and Reed, M., 2004. Unbiased stereology: three-dimensional measurement 
 in microscopy. Garland Science.
 
-Version: 2.1
-Date: 14/08/2026
+Version: 2.2
+Date: 23/08/2026
 Author: Aleksandr Mironov 
 E-mail: amj-box@mail.ru
 
@@ -137,10 +137,7 @@ var
 x0, y0, tmax, newStart = newArray(2);
 
 macro "Cycloid_Grid" {
-
-//Image check
-if (nImages==0) exit ("No open images detected! \nPlease, open an image.");  
-
+		
 //help
 html1 = "<html>"
 	+"<h1><font color=navy>Counters for classes<br></h1>"
@@ -174,7 +171,9 @@ html = "<html>"
 	+"Please, <b>Set Scale</b> to get correct printout of the grid parameters,<br>" 
 	+"which will be reflected in the 'Cycloid grid parameters' window.<br><br>"
 
-	
+//Image check
+if (nImages==0) exit ("No open images detected! \nPlease, open an image.");
+
 // Cycloid settings
 tmax = 3.251;//coefficient to build 1/4 of full cycloid arc
 nPoints = 30;//segments in 1/4 of full cycloid arc
